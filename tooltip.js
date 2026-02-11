@@ -1,12 +1,25 @@
 class Tooltip extends HTMLElement {
   constructor() {
     super();
+    this._toolTipContainer;
   }
 
   connectedCallback() {
     const toolTipIcon = document.createElement('span');
     toolTipIcon.textContent = ' (?)';
+    toolTipIcon.addEventListener('mouseenter', this._showTooltip.bind(this));
+    toolTipIcon.addEventListener('mouseleave', this._hideTooltip.bind(this));
     this.appendChild(toolTipIcon);
+  }
+
+  _showTooltip() {
+    this._toolTipContainer = document.createElement('div');
+    this._toolTipContainer.textContent = 'This it the text content of tooltip';
+    this.append(this._toolTipContainer);
+  }
+
+  _hideTooltip() {
+    this.removeChild(this._toolTipContainer);
   }
 }
 
