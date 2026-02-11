@@ -4,6 +4,9 @@ class Tooltip extends HTMLElement {
     this._toolTipContainer;
     this._toolTipText = 'dummy tooltip text';
     this.attachShadow({ mode: 'open' });
+
+    const template = document.querySelector('#tooltip-template');
+    this.shadowRoot.appendChild(template.content.cloneNode(true));
   }
 
   connectedCallback() {
@@ -11,8 +14,7 @@ class Tooltip extends HTMLElement {
       this._toolTipText = this.getAttribute('text');
     }
 
-    const toolTipIcon = document.createElement('span');
-    toolTipIcon.textContent = ' (?)';
+    const toolTipIcon = this.shadowRoot.querySelector('span');
     toolTipIcon.addEventListener('mouseenter', this._showTooltip.bind(this));
     toolTipIcon.addEventListener('mouseleave', this._hideTooltip.bind(this));
     // this.appendChild(toolTipIcon);
