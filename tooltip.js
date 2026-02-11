@@ -6,6 +6,16 @@ class Tooltip extends HTMLElement {
     this.attachShadow({ mode: 'open' });
 
     this.shadowRoot.innerHTML = `
+
+    <style>
+        div{
+          background-color : black ;
+          color: white;
+          position : absolute;
+          z-index:10;
+        } 
+    </style>
+
     <slot>Some Default</slot>
       <span>(?)</span>
     `;
@@ -27,11 +37,6 @@ class Tooltip extends HTMLElement {
   _showTooltip() {
     this._toolTipContainer = document.createElement('div');
     this._toolTipContainer.textContent = this._toolTipText;
-    this._toolTipContainer.style.backgroundColor = 'black';
-    this._toolTipContainer.style.color = 'white';
-    this._toolTipContainer.style.position = 'absolute';
-    this._toolTipContainer.style.zIndex = '10';
-    // this.append(this._toolTipContainer);
     this.shadowRoot.append(this._toolTipContainer);
   }
 
