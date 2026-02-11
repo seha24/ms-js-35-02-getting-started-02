@@ -2,9 +2,14 @@ class Tooltip extends HTMLElement {
   constructor() {
     super();
     this._toolTipContainer;
+    this._toolTipText = 'dummy tooltip text';
   }
 
   connectedCallback() {
+    if (this.hasAttribute('text')) {
+      this._toolTipText = this.getAttribute('text');
+    }
+
     const toolTipIcon = document.createElement('span');
     toolTipIcon.textContent = ' (?)';
     toolTipIcon.addEventListener('mouseenter', this._showTooltip.bind(this));
@@ -14,7 +19,7 @@ class Tooltip extends HTMLElement {
 
   _showTooltip() {
     this._toolTipContainer = document.createElement('div');
-    this._toolTipContainer.textContent = 'This it the text content of tooltip';
+    this._toolTipContainer.textContent = this._toolTipText;
     this.append(this._toolTipContainer);
   }
 
