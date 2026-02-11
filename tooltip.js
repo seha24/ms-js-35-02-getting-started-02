@@ -1,7 +1,12 @@
 class Tooltip extends HTMLElement {
   constructor() {
     super();
-    console.log('it is working!');
+  }
+
+  connectedCallback() {
+    const toolTipIcon = document.createElement('span');
+    toolTipIcon.textContent = ' (?)';
+    this.appendChild(toolTipIcon);
   }
 }
 
