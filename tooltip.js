@@ -3,6 +3,7 @@ class Tooltip extends HTMLElement {
     super();
     this._toolTipContainer;
     this._toolTipText = 'dummy tooltip text';
+    this.attachShadow({ mode: 'open' });
   }
 
   connectedCallback() {
@@ -14,7 +15,8 @@ class Tooltip extends HTMLElement {
     toolTipIcon.textContent = ' (?)';
     toolTipIcon.addEventListener('mouseenter', this._showTooltip.bind(this));
     toolTipIcon.addEventListener('mouseleave', this._hideTooltip.bind(this));
-    this.appendChild(toolTipIcon);
+    // this.appendChild(toolTipIcon);
+    this.shadowRoot.appendChild(toolTipIcon);
     this.style.position = 'relative';
   }
 
@@ -25,11 +27,12 @@ class Tooltip extends HTMLElement {
     this._toolTipContainer.style.color = 'white';
     this._toolTipContainer.style.position = 'absolute';
     this._toolTipContainer.style.zIndex = '10';
-    this.append(this._toolTipContainer);
+    // this.append(this._toolTipContainer);
+    this.shadowRoot.append(this._toolTipContainer);
   }
 
   _hideTooltip() {
-    this.removeChild(this._toolTipContainer);
+    this.shadowRoot.removeChild(this._toolTipContainer);
   }
 }
 
