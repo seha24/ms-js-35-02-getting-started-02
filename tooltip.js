@@ -15,6 +15,11 @@ class Tooltip extends HTMLElement {
           z-index:10;
         } 
 
+
+        :host{
+          background-color : lightgrey
+        }
+
         .highlight {
           background-color: red;
       }
@@ -22,11 +27,19 @@ class Tooltip extends HTMLElement {
         ::slotted(.highlight){
           border-bottom : 1px dotted red;
         }
+        
+        .icon{
+          background-color: cyan;
+          color: black;
+          padding :0.25rem;
+          text-align : center;
+          border-radius : 50%
+        }
 
     </style>
 
     <slot>Some Default</slot>
-      <span>(?)</span>
+      <span class="icon">(?)</span>
     `;
   }
 
