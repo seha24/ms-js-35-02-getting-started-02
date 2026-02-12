@@ -16,8 +16,13 @@ class Tooltip extends HTMLElement {
         } 
 
         .highlight {
-        background-color: lightgreen;
+          background-color: red;
       }
+
+        ::slotted(.highlight){
+          border-bottom : 1px dotted red;
+        }
+
     </style>
 
     <slot>Some Default</slot>
