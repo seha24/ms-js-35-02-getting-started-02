@@ -4,11 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Web Components</title>
+
+    <style>
+      div {
+        border: 2px solid indigo;
+      }
+
+      .highlight {
+        background-color: lightgreen;
+      }
+    </style>
+
     <script src="tooltip.js"></script>
+    <script src="confirm-link.js"></script>
   </head>
   <body>
-    <p><uc-tooltip text="WEB COMPONENTS ARE COOL!">Web components</uc-tooltip> are awesome!</p>
+    <p>
+      <uc-tooltip text="WEB COMPONENTS ARE COOL!">
+        <span class="highlight">Web components</span>
+      </uc-tooltip>
+      are awesome!
+    </p>
     <!-- <uc-tooltip>HELLO</uc-tooltip> -->
     <uc-tooltip></uc-tooltip>
+    <div></div>
+    <!-- <a href="https://www.google.com">google</a> -->
+    <a is="uc-confirm-link" href="https://www.google.com">google</a>
   </body>
 </html>

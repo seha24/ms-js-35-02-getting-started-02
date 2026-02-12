@@ -14,6 +14,10 @@ class Tooltip extends HTMLElement {
           position : absolute;
           z-index:10;
         } 
+
+        .highlight {
+        background-color: lightgreen;
+      }
     </style>
 
     <slot>Some Default</slot>
