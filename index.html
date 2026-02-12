@@ -6,27 +6,13 @@
     <title>Web Components</title>
 
     <style>
+      * {
+        box-sizing: border-box;
+      }
+
       html {
         --color-primary: lightblue;
-      }
-
-      div {
-        border: 2px solid beige;
-        padding: 0.25rem;
-        /*margin: 15px;*/
-        margin-top: 15px;
-        margin-bottom: 15px;
-      }
-
-      uc-tooltip {
-        /*background-color: lightgreen;*/
-        border: 1px solid blueviolet;
-        padding: 0.15rem;
-      }
-
-      .highlight {
-        /*background-color: lightgreen;*/
-        border-bottom: 1px dotted blue;
+        font-family: sans-serif;
       }
     </style>
 
@@ -43,7 +29,6 @@
 
     <!-- <uc-tooltip>HELLO</uc-tooltip> -->
     <uc-tooltip></uc-tooltip>
-    <div>This does not get the web component styles</div>
 
     <!-- <a href="https://www.google.com">google</a> -->
     <a is="uc-confirm-link" href="https://www.google.com">google</a>

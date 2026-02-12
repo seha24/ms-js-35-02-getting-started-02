@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Components</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        --color-primary: lightblue;
+        font-family: sans-serif;
+      }
+
+      div {
+        border: 2px solid beige;
+        padding: 0.25rem;
+        /*margin: 15px;*/
+        margin-top: 15px;
+        margin-bottom: 15px;
+      }
+
+      uc-tooltip {
+        /*background-color: lightgreen;*/
+        border: 1px solid blueviolet;
+        padding: 0.15rem;
+      }
+
+      .highlight {
+        /*background-color: lightgreen;*/
+        border-bottom: 1px dotted blue;
+      }
+    </style>
+
+    <script src="tooltip.js"></script>
+    <script src="confirm-link.js"></script>
+  </head>
+  <body>
+    <p>
+      <uc-tooltip class="important" text="WEB COMPONENTS ARE COOL!">
+        <span class="highlight">Web components</span>
+      </uc-tooltip>
+      are awesome!
+    </p>
+
+    <!-- <uc-tooltip>HELLO</uc-tooltip> -->
+    <uc-tooltip></uc-tooltip>
+    <div>This does not get the web component styles</div>
+
+    <!-- <a href="https://www.google.com">google</a> -->
+    <a is="uc-confirm-link" href="https://www.google.com">google</a>
+  </body>
+</html>
