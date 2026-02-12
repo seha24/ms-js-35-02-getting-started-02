@@ -20,9 +20,13 @@ class Tooltip extends HTMLElement {
           background-color : lightgrey
         }
 
+        :host-context(p){
+          font-weight: bold;
+        }
+
         .highlight {
           background-color: red;
-      }
+        }
 
         ::slotted(.highlight){
           border-bottom : 1px dotted red;
