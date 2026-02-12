@@ -17,7 +17,7 @@ class Tooltip extends HTMLElement {
 
 
         :host(.important){
-          background-color : lightgrey
+          background-color : var(--color-primary, lightgray);
         }
 
         :host-context(p){
@@ -33,7 +33,7 @@ class Tooltip extends HTMLElement {
         }
         
         .icon{
-          background-color: cyan;
+          background-color: beige;
           color: black;
           padding :0.25rem;
           text-align : center;
